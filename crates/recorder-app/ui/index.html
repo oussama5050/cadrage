@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadrage</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="compact.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <div class="titlebar compact-only" data-tauri-drag-region>
+      <span data-tauri-drag-region>Cadrage</span>
+      <button id="minimize"><svg viewBox="0 0 24 24"><path d="M6 12h12" /></svg></button>
+      <button id="close"><svg viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg></button>
+    </div>
+    <div class="side">
+      <button class="brand" id="brand">
+        <svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" /><circle cx="12" cy="12" r="4.5" /></svg>
+        Cadrage
+      </button>
+      <nav class="nav">
+        <button data-page="record" aria-current="page">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" fill="currentColor" /></svg>
+          <span data-t="record"></span>
+        </button>
+        <button data-page="screenshot">
+          <svg viewBox="0 0 24 24"><path d="M3 7h4l1.500-2.500h7L17 7h4v12H3z" /><circle cx="12" cy="12.800" r="3.600" /></svg>
+          <span data-t="screenshot"></span>
+        </button>
+        <button data-page="edit">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6.500" r="2.800" /><circle cx="6" cy="17.500" r="2.800" /><path d="M8.400 8L20 17M8.400 16L20 7" /></svg>
+          <span data-t="edit"></span>
+        </button>
+        <button data-page="recordings">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M8 5v4M16 5v4M10.5 12v4l3.5-2z" /></svg>
+          <span data-t="recordings"></span>
+        </button>
+        <button data-page="settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.6" /><circle cx="8" cy="17" r="2.6" /></svg>
+          <span data-t="settings"></span>
+        </button>
+      </nav>
+    </div>
+
+    <main>
+      <section id="record">
+        <div class="tabs" role="tablist">
+          <button role="tab" data-source="screen" data-t="screen"></button>
+          <button role="tab" data-source="region" data-t="region"></button>
+          <button role="tab" data-source="window" data-t="window"></button>
+          <button role="tab" data-source="meeting" data-t="meeting"></button>
+          <button role="tab" data-source="game" data-t="game"></button>
+          <button role="tab" data-source="camera" data-t="camera"></button>
+          <button role="tab" data-source="sound" data-t="sound"></button>
+        </div>
+        <div class="stage">
+          <div class="map" id="map"></div>
+          <div class="windows" id="windows" hidden></div>
+          <div class="game" id="game" hidden>
+            <kbd id="game-keys"></kbd>
+            <p data-t="gameHow"></p>
+          </div>
+          <div class="lens" id="lens" hidden>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.500" /><circle cx="12" cy="10" r="2.400" /><path d="M7 20.500h10M12 16.500v4" /></svg>
+            <button class="action" id="camera-start"></button>
+          </div>
+          <div class="formats" id="formats" hidden>
+            <button data-format="mp3"><b>MP3</b><span data-t="mp3"></span></button>
+            <button data-format="wav"><b>WAV</b><span data-t="wav"></span></button>
+          </div>
+          <div class="stage-foot">
+            <p class="hint" id="stage-hint"></p>
+            <button class="action quiet" id="write-script" data-t="script"></button>
+            <button class="action quiet" id="draw"></button>
+            <button class="action quiet" id="all-screens"></button>
+            <button class="action quiet" id="refresh" data-t="refresh"></button>
+          </div>
+        </div>
+        <div class="launch">
+          <button class="shutter" id="shutter"></button>
+          <p class="hint keys"><kbd id="keys"></kbd> <span id="keys-hint"></span></p>
+          <div class="rounds compact-only">
+            <button data-press="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500" /><path d="M12 9.500v4l2.500 2M9.500 3h5" /></svg></button>
+            <button data-press="write-script"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 9h7M8.500 12.500h7M8.500 16h4" /></svg></button>
+            <button data-press="shoot"><svg viewBox="0 0 24 24"><path d="M3 7h4l1.500-2.500h7L17 7h4v12H3z" /><circle cx="12" cy="12.800" r="3.600" /></svg></button>
+          </div>
+          <div class="extras">
+            <button class="action quiet" id="timer"></button>
+            <button class="action quiet" id="shoot" data-t="shoot"></button>
+          </div>
+          <div class="quick">
+            <label for="quality" data-t="quality"></label>
+            <select id="quality">
+              <option value="compact" data-t="compact"></option>
+              <option value="standard" data-t="standard"></option>
+              <option value="high" data-t="high"></option>
+            </select>
+            <label for="rate" data-t="rate"></label>
+            <select id="rate"></select>
+          </div>
+        </div>
+        <dialog id="timer-dialog" aria-labelledby="timer-title">
+          <h2 id="timer-title" data-t="timer"></h2>
+          <div class="row">
+            <label for="countdown" data-t="countdown"></label>
+            <select id="countdown"></select>
+          </div>
+          <div class="row">
+            <label for="stop-after" data-t="stopAfter"></label>
+            <span class="unit"><input class="text" type="number" id="stop-after" min="1" max="1440" /> <span data-t="minutes"></span></span>
+          </div>
+          <p class="hint" data-t="stopHint"></p>
+          <div class="row">
+            <label for="start-at" data-t="startAt"></label>
+            <span class="unit"><input class="text" type="time" id="start-at" /><button class="action" id="schedule" data-t="schedule"></button></span>
+          </div>
+          <p class="hint" data-t="startHint"></p>
+          <button class="action quiet" id="timer-close" data-t="close"></button>
+        </dialog>
+        <dialog id="camera-dialog" aria-labelledby="camera-title">
+          <h2 id="camera-title" data-t="camera"></h2>
+          <div class="row">
+            <span id="shape-label" data-t="cameraShape"></span>
+            <div class="marks shapes" role="radiogroup" aria-labelledby="shape-label">
+              <button role="radio" data-shape="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /></svg><span data-t="circle"></span></button>
+              <button role="radio" data-shape="rectangle"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" /></svg><span data-t="rectangle"></span></button>
+            </div>
+          </div>
+          <div class="row">
+            <label for="camera-size" data-t="cameraSize"></label>
+            <input type="range" id="camera-size" min="120" max="600" step="20" />
+          </div>
+          <div class="row">
+            <label for="camera-mirrored" data-t="cameraMirrored"></label>
+            <input type="checkbox" class="switch" id="camera-mirrored" />
+          </div>
+          <p class="hint" data-t="cameraHint"></p>
+          <button class="action quiet" id="camera-close" data-t="close"></button>
+        </dialog>
+        <dialog id="script-dialog" aria-labelledby="script-title">
+          <h2 id="script-title" data-t="script"></h2>
+          <p class="hint" data-t="scriptHint"></p>
+          <textarea class="text" id="script" rows="9" aria-labelledby="script-title"></textarea>
+          <div class="row">
+            <label for="show-script" data-t="showScript"></label>
+            <input type="checkbox" class="switch" id="show-script" />
+          </div>
+          <button class="action quiet" id="script-close" data-t="close"></button>
+        </dialog>
+        <div class="sound" id="sound">
+          <div class="input">
+            <input type="checkbox" class="switch" id="system-on" />
+            <label for="system-on"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4.500 4.500 0 010 6M19 6.500a8 8 0 010 11" /></svg><span data-t="system"></span></label>
+            <select id="system-device"></select>
+            <div class="gain">
+              <input type="range" id="system-gain" min="0" max="200" step="5" />
+              <div class="heard" id="system-heard" role="img"><i></i></div>
+            </div>
+            <output id="system-value"></output>
+          </div>
+          <div class="input">
+            <input type="checkbox" class="switch" id="microphone-on" />
+            <label for="microphone-on"><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5.500 11a6.500 6.500 0 0013 0M12 17.500V21" /></svg><span data-t="microphone"></span></label>
+            <select id="microphone-device"></select>
+            <div class="gain">
+              <input type="range" id="microphone-gain" min="0" max="200" step="5" />
+              <div class="heard" id="microphone-heard" role="img"><i></i></div>
+            </div>
+            <output id="microphone-value"></output>
+          </div>
+          <div class="input clicks" id="camera-row">
+            <input type="checkbox" class="switch" id="camera-on" />
+            <label for="camera-on"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.500" /><circle cx="12" cy="10" r="2.400" /><path d="M7 20.500h10M12 16.500v4" /></svg><span data-t="camera"></span></label>
+            <select id="camera-device"></select>
+            <button class="icon" id="camera-more"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.600" /><circle cx="8" cy="17" r="2.600" /></svg></button>
+          </div>
+          <div class="input clicks compact-only" id="clicks-row">
+            <input type="checkbox" class="switch" id="clicks-on" />
+            <label for="clicks-on"><svg viewBox="0 0 24 24"><path d="M9 9l4.500 11 2-4.500L20 13.500zM9 3v2.500M3 9h2.500M4.800 4.800l1.700 1.700M13.200 4.800l-1.700 1.700" /></svg></label>
+            <span data-t="clicks"></span>
+            <button class="icon" id="clicks-more"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.600" /><circle cx="8" cy="17" r="2.600" /></svg></button>
+          </div>
+          <div class="tracks" id="even-row">
+            <input type="checkbox" id="even" class="switch" />
+            <label for="even" data-t="even"></label>
+          </div>
+          <div class="tracks">
+            <input type="checkbox" id="denoise" class="switch" />
+            <label for="denoise" id="denoise-label"></label>
+          </div>
+          <div class="tracks" id="tracks-row">
+            <input type="checkbox" id="tracks" class="switch" />
+            <label for="tracks" data-t="tracks"></label>
+          </div>
+        </div>
+        <div class="links compact-only" id="links">
+          <button data-tool-link="edit"><svg viewBox="0 0 24 24"><path d="M8.800 6.500a2.800 2.800 0 11-5.600 0 2.800 2.800 0 015.600 0zM8.800 17.500a2.800 2.800 0 11-5.600 0 2.800 2.800 0 015.600 0zM8.400 8L20 17M8.400 16L20 7" /></svg><span data-t="toolEdit"></span></button>
+          <button data-tool-link="compress"><svg viewBox="0 0 24 24"><path d="M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5M20 4l-6 6M14 5v5h5M4 20l6-6M10 19v-5H5" /></svg><span data-t="toolCompress"></span></button>
+          <button data-tool-link="clean"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-5 3 11 3-14 3 11 2-3h3" /></svg><span data-t="toolClean"></span></button>
+          <button data-tool-link="region"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 12h6M12 9v6" /></svg><span data-t="toolRegion"></span></button>
+          <button data-tool-link="scroll"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM12 7v9M9 13.500l3 3 3-3" /></svg><span data-t="toolScroll"></span></button>
+          <button data-tool-link="past"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6.500 3.300M5 3v4.500h4.500M12 8v4.500l3 2" /></svg><span data-t="toolPast"></span></button>
+        </div>
+      </section>
+
+      <section id="screenshot" hidden>
+        <div class="head">
+          <h1 data-t="screenshot"></h1>
+          <button class="action quiet" id="show-past" hidden></button>
+          <button class="action quiet" id="shoot-region" data-t="shootRegion"></button>
+          <button class="action quiet" id="shoot-screen" data-t="shootScreen"></button>
+          <button class="action quiet" id="shoot-page" data-t="shootPage"></button>
+        </div>
+        <p class="hint" id="shoot-hint"></p>
+        <div class="editor" id="editor" hidden>
+          <div class="palette">
+            <div class="set">
+              <button class="icon" data-tool="arrow"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9" /></svg></button>
+              <button class="icon" data-tool="box"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z" /></svg></button>
+              <button class="icon" data-tool="pen"><svg viewBox="0 0 24 24"><path d="M3 16c4-9 7-9 7-4s3 6 5 1 3-6 6-5" /></svg></button>
+              <button class="icon" data-tool="text"><svg viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14M9 19h6" /></svg></button>
+              <button class="icon" data-tool="hide"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16" /></svg></button>
+              <button class="icon" data-tool="crop"><svg viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15" /></svg></button>
+            </div>
+            <div class="set colours" id="colours"></div>
+            <select id="weight">
+              <option value="2" data-t="thin"></option>
+              <option value="4" data-t="medium"></option>
+              <option value="8" data-t="thick"></option>
+            </select>
+            <button class="icon" id="undo"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+            <button class="icon" id="read"><svg viewBox="0 0 24 24"><path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M7.500 8h9M12 8v8.500" /></svg></button>
+            <button class="icon" id="discard"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13" /></svg></button>
+            <button class="action quiet" id="copy" data-t="copy"></button>
+            <button class="action" id="save-picture" data-t="savePicture"></button>
+          </div>
+          <div class="easel" id="easel"><canvas id="canvas"></canvas></div>
+        </div>
+        <div class="past" id="past" hidden>
+          <h2 data-t="past"></h2>
+          <p class="hint" id="past-hint"></p>
+          <ul class="reel" id="past-list"></ul>
+        </div>
+        <dialog id="text-dialog" aria-labelledby="text-title">
+          <h2 id="text-title" data-t="readText"></h2>
+          <div class="row">
+            <label for="text-language" data-t="textLanguage"></label>
+            <select id="text-language"></select>
+          </div>
+          <textarea class="text" id="found-text" rows="11" dir="auto" aria-labelledby="text-title"></textarea>
+          <p class="hint" id="text-hint"></p>
+          <div class="choices">
+            <button class="action" id="copy-text" data-t="copyText"></button>
+            <button class="action quiet" id="text-close" data-t="close"></button>
+          </div>
+        </dialog>
+      </section>
+
+      <section id="edit" hidden>
+        <div class="head">
+          <h1 data-t="edit"></h1>
+          <button class="action quiet" id="add-file" data-t="addFile"></button>
+        </div>
+        <div class="empty" id="edit-empty">
+          <p class="hint" data-t="editHint"></p>
+          <button class="action" id="choose-file" data-t="chooseFile"></button>
+        </div>
+        <div class="bench" id="bench" hidden>
+          <div class="screening"><video id="player" preload="auto"></video></div>
+          <div class="transport">
+            <button class="icon" id="play-edit"><svg viewBox="0 0 24 24"><path class="go" d="M7 4.500v15l12-7.500z" /><path class="wait" d="M8 5v14M16 5v14" /></svg></button>
+            <output id="position"></output>
+            <button class="action quiet" id="split" data-t="split"></button>
+            <button class="action quiet" id="remove-part" data-t="removePart"></button>
+            <button class="icon" id="earlier"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6" /></svg></button>
+            <button class="icon" id="later"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
+            <button class="icon" id="undo-edit"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+          </div>
+          <div class="strip" id="strip"><div class="playhead" id="playhead"></div></div>
+          <div class="voices" id="voices" hidden>
+            <span class="unit">
+              <input type="checkbox" class="switch" id="voices-on" />
+              <label for="voices-on" data-t="voicesOn"></label>
+            </span>
+            <button class="action quiet" id="listen"></button>
+            <div class="voice" data-voice="system"></div>
+            <div class="voice" data-voice="microphone"></div>
+          </div>
+          <div class="saving" id="saving-options">
+            <span class="unit" id="size-row">
+              <label for="size" data-t="size"></label>
+              <select id="size">
+                <option value="same" data-t="sameSize"></option>
+                <option value="smaller" data-t="smaller"></option>
+                <option value="smallest" data-t="smallest"></option>
+              </select>
+            </span>
+            <span class="unit" id="clean-row">
+              <input type="checkbox" class="switch" id="clean" />
+              <label for="clean" data-t="clean"></label>
+            </span>
+            <button class="action" id="save-edit" data-t="saveNew"></button>
+          </div>
+        </div>
+        <div class="saving" id="making" hidden>
+          <span data-t="making"></span>
+          <progress id="progress" max="1" value="0"></progress>
+          <button class="action quiet" id="cancel-edit" data-t="cancel"></button>
+        </div>
+        <dialog id="add-dialog" aria-labelledby="add-title">
+          <h2 id="add-title" data-t="chooseFile"></h2>
+          <div class="windows" id="add-list"></div>
+          <div class="choices">
+            <button class="action quiet" id="add-other" data-t="otherFile"></button>
+            <button class="action quiet" id="add-close" data-t="cancel"></button>
+          </div>
+        </dialog>
+      </section>
+
+      <section id="recordings" hidden>
+        <div class="head">
+          <h1 data-t="recordings"></h1>
+          <button class="action quiet" id="choose-several" data-t="compressSeveral"></button>
+          <button class="action quiet" id="compress-file" data-t="compressOther"></button>
+        </div>
+        <div class="choosing" id="choosing" hidden>
+          <label><input type="checkbox" id="choose-all" /><span data-t="chooseAll"></span></label>
+          <p class="hint" id="chosen" role="status"></p>
+          <button class="action" id="compress-chosen" data-t="compress"></button>
+          <button class="action quiet" id="choose-none" data-t="cancel"></button>
+        </div>
+        <div class="kinds" id="kinds" role="tablist">
+          <button role="tab" data-kind="all"></button>
+          <button role="tab" data-kind="videos"></button>
+          <button role="tab" data-kind="sounds"></button>
+          <button role="tab" data-kind="pictures"></button>
+        </div>
+        <ul class="reel" id="reel"></ul>
+        <p class="hint" id="none-of-kind" data-t="noneOfKind" hidden></p>
+        <div class="empty" id="empty" hidden>
+          <p class="hint" data-t="emptyList"></p>
+          <button class="action" id="start-one" data-t="startOne"></button>
+        </div>
+        <dialog id="compress-dialog" aria-labelledby="compress-title">
+          <h2 id="compress-title" data-t="compressFile"></h2>
+          <p class="name" id="compress-name"></p>
+          <div id="compress-options">
+            <div class="sizes">
+              <button data-size="smaller"><b data-t="smaller"></b><span data-t="smallerHint"></span><output></output></button>
+              <button data-size="smallest"><b data-t="smallestName"></b><span data-t="smallestHint"></span><output></output></button>
+            </div>
+            <div class="row">
+              <label for="compress-codec" data-t="codec"></label>
+              <select id="compress-codec"></select>
+            </div>
+          </div>
+          <p class="hint" id="compress-note" role="status"></p>
+          <ul class="left-out" id="compress-left-out" hidden></ul>
+          <button class="action quiet" id="compress-recycle" hidden></button>
+          <progress id="compress-progress" max="1" value="0" hidden></progress>
+          <div class="choices">
+            <button class="action" id="compress-go" data-t="compress"></button>
+            <button class="action" id="compress-open" data-t="play" hidden></button>
+            <button class="action quiet" id="compress-close" data-t="close"></button>
+          </div>
+        </dialog>
+      </section>
+
+      <section id="settings" hidden>
+        <h1 data-t="settings"></h1>
+        <div class="settings">
+          <div>
+            <h2 id="look-label" data-t="look"></h2>
+            <div class="marks looks" role="radiogroup" aria-labelledby="look-label">
+              <button role="radio" data-look="classic"><span class="look"><i></i><i></i><i></i></span><span data-t="classic"></span></button>
+              <button role="radio" data-look="compact"><span class="look dark"><i></i><i></i><i></i></span><span data-t="compactLook"></span></button>
+            </div>
+          </div>
+          <div>
+            <h2 data-t="general"></h2>
+            <div class="row">
+              <label for="language" data-t="language"></label>
+              <select id="language">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="beside-clock" data-t="besideClock"></label>
+              <input type="checkbox" class="switch" id="beside-clock" />
+            </div>
+            <p class="hint" data-t="besideClockHint"></p>
+            <div class="row">
+              <label for="with-windows" data-t="withWindows"></label>
+              <input type="checkbox" class="switch" id="with-windows" />
+            </div>
+            <p class="hint" data-t="withWindowsHint"></p>
+          </div>
+          <div>
+            <h2 data-t="files"></h2>
+            <div class="row">
+              <span data-t="folder"></span>
+              <div class="path">
+                <div class="text" id="folder"></div>
+                <button class="icon" data-reset="folder"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+                <button class="action quiet" data-open-folder="recordings" data-t="open"></button>
+                <button class="action quiet" data-change-folder="recordings" data-t="change"></button>
+              </div>
+            </div>
+            <div class="row">
+              <span data-t="pictureFolder"></span>
+              <div class="path">
+                <div class="text" id="picture-folder"></div>
+                <button class="icon" data-reset="pictureFolder"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+                <button class="action quiet" data-open-folder="pictures" data-t="open"></button>
+                <button class="action quiet" data-change-folder="pictures" data-t="change"></button>
+              </div>
+            </div>
+            <div class="row">
+              <label for="history-days" data-t="historyDays"></label>
+              <select id="history-days"></select>
+            </div>
+            <p class="hint" data-t="historyHint"></p>
+            <div class="row">
+              <label for="keep-cancelled" data-t="keepCancelled"></label>
+              <input type="checkbox" class="switch" id="keep-cancelled" />
+            </div>
+            <p class="hint" data-t="keepCancelledHint"></p>
+          </div>
+          <div>
+            <h2 data-t="video"></h2>
+            <div class="row">
+              <label for="cursor" data-t="cursor"></label>
+              <input type="checkbox" class="switch" id="cursor" />
+            </div>
+            <div class="row">
+              <span id="clicks-label" data-t="clicks"></span>
+              <div class="marks" role="radiogroup" aria-labelledby="clicks-label">
+                <button role="radio" data-mark=""><canvas width="68" height="68"></canvas><span data-t="off"></span></button>
+                <button role="radio" data-mark="ring"><canvas width="68" height="68"></canvas><span data-t="ring"></span></button>
+                <button role="radio" data-mark="focus"><canvas width="68" height="68"></canvas><span data-t="focusMark"></span></button>
+                <button role="radio" data-mark="sparks"><canvas width="68" height="68"></canvas><span data-t="sparks"></span></button>
+              </div>
+            </div>
+            <div class="row">
+              <label for="show-keys" data-t="showKeys"></label>
+              <input type="checkbox" class="switch" id="show-keys" />
+            </div>
+            <p class="hint" data-t="showKeysHint"></p>
+            <canvas class="preview" id="preview" role="img"></canvas>
+            <p class="hint" data-t="previewHint"></p>
+            <div class="row">
+              <label for="engine" data-t="engine"></label>
+              <select id="engine">
+                <option value="graphicsCard"></option>
+                <option value="processor"></option>
+              </select>
+            </div>
+            <p class="hint" id="engine-hint"></p>
+            <div class="row">
+              <label for="codec" data-t="codec"></label>
+              <select id="codec"></select>
+            </div>
+            <p class="hint" id="codec-hint"></p>
+          </div>
+          <div>
+            <h2 data-t="meetings"></h2>
+            <div class="row">
+              <label for="remind" data-t="remind"></label>
+              <input type="checkbox" class="switch" id="remind" />
+            </div>
+            <p class="hint" data-t="remindHint"></p>
+          </div>
+          <div>
+            <h2 data-t="games"></h2>
+            <div class="row">
+              <label for="game-mode" data-t="gameMode"></label>
+              <input type="checkbox" class="switch" id="game-mode" />
+            </div>
+            <p class="hint" data-t="gameModeHint"></p>
+          </div>
+          <div>
+            <h2 data-t="keyboard"></h2>
+            <div class="row">
+              <span data-t="recordKeys"></span>
+              <div class="path">
+                <button class="text" data-shortcut="recordShortcut"></button>
+                <button class="icon" data-reset="recordShortcut"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+              </div>
+            </div>
+            <div class="row">
+              <span data-t="pauseKeys"></span>
+              <div class="path">
+                <button class="text" data-shortcut="pauseShortcut"></button>
+                <button class="icon" data-reset="pauseShortcut"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+              </div>
+            </div>
+            <div class="row">
+              <span data-t="microphoneKeys"></span>
+              <div class="path">
+                <button class="text" data-shortcut="microphoneShortcut"></button>
+                <button class="icon" data-reset="microphoneShortcut"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+              </div>
+            </div>
+            <div class="row">
+              <span data-t="screenshotKeys"></span>
+              <div class="path">
+                <button class="text" data-shortcut="screenshotShortcut"></button>
+                <button class="icon" data-reset="screenshotShortcut"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+              </div>
+            </div>
+            <div class="row">
+              <span data-t="drawKeys"></span>
+              <div class="path">
+                <button class="text" data-shortcut="drawShortcut"></button>
+                <button class="icon" data-reset="drawShortcut"><svg viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 010 11H8" /></svg></button>
+              </div>
+            </div>
+            <p class="hint" data-t="keysHint"></p>
+          </div>
+          <div id="about">
+            <h2 data-t="about"></h2>
+            <div class="about">
+              <svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" /><circle cx="12" cy="12" r="4.5" /></svg>
+              <div>
+                <b>Cadrage</b>
+                <span id="version"></span>
+                <p data-t="aboutText"></p>
+                <button class="link" data-web="source">github.com/oussama5050/cadrage</button>
+                <p class="hint">© 2026 oussama5050. <span data-t="freeSoftware"></span></p>
+              </div>
+            </div>
+            <div class="choices">
+              <button class="action quiet" data-web="problem" data-t="reportProblem"></button>
+              <button class="action quiet" data-web="licence" data-t="licence"></button>
+              <button class="action quiet" data-web="libraries" data-t="libraries"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="notice" id="notice" role="status" hidden>
+      <p id="notice-text"></p>
+      <button id="notice-action"></button>
+    </div>
+  </body>
+</html>

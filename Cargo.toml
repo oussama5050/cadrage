@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+clap = { version = "4", features = ["derive"] }
+rav1e = { version = "0.8", default-features = false, features = ["asm", "threading"] }
+recorder-core = { path = "crates/recorder-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-build = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+wasapi = "0.29"
+webview2-com = "0.39"
+windows = "0.62.2"
+windows-numerics = "0.3"
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "warn"
+
+# Unoptimized, this encoder is too slow even for tests.
+[profile.dev.package.rav1e]
+opt-level = 3
+[profile.dev.package.v_frame]
+opt-level = 3

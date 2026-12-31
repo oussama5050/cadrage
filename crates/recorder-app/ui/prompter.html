@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadrage</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="prompter.css" />
+    <script type="module" src="prompter.js"></script>
+  </head>
+  <body>
+    <div class="head" data-tauri-drag-region>
+      <button id="roll"><svg viewBox="0 0 24 24"><path class="on" d="M8.500 5v14M15.500 5v14" stroke-width="3" /><path class="off" d="M7 4.500v15l12-7.500z" fill="currentColor" /></svg></button>
+      <button id="slower"><svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg></button>
+      <output id="speed" data-tauri-drag-region></output>
+      <button id="faster"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg></button>
+      <span class="gap" data-tauri-drag-region></span>
+      <button id="smaller" class="letter">A</button>
+      <button id="larger" class="letter big">A</button>
+      <button id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+    <div class="page" id="page" tabindex="0"><p id="script"></p></div>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+:root {
+  --mist: #e3ebea;
+  --paper: #f8fbfa;
+  --line: #c4d3d1;
+  --pine: #12403f;
+  --pine-lift: #1d5553;
+  --moss: #496765;
+  --tally: #d92f33;
+  --lens: #f4be2c;
+
+  /* What the colours are for; a theme changes these. */
+  --ground: var(--mist);
+  --sheet: var(--mist);
+  --raised: var(--paper);
+  --raised-lift: #fff;
+  --text: var(--pine);
+  --soft: var(--moss);
+  --strong: var(--pine);
+  --strong-lift: var(--pine-lift);
+  --on-strong: var(--paper);
+  --accent: var(--lens);
+  --mark: var(--lens);
+  --block: #a9bcba;
+  --block-lift: #98aeab;
+  --well: #cbd8d6;
+  --off: #8fa7a4;
+  --listening: #fff7df;
+  --bar-soft: #a9c2bf;
+  --bar-lift: #296664;
+  --shade: rgb(10 34 34 / 0.55);
+  --heard: #2c8c74;
+  font: 400 15px/1.45 Bahnschrift, "Segoe UI Variable", sans-serif;
+  color: var(--pine);
+}
+
+/* Charcoal and red. The first group replaces the dark surfaces with light text. */
+[data-theme="compact"] {
+  color-scheme: dark;
+  --mist: #f1f1f2;
+  --paper: #fff;
+  --line: #3e3e43;
+  --pine: #161618;
+  --pine-lift: #343439;
+  --moss: #7b7b82;
+  --tally: #d8262b;
+
+  --ground: #19191b;
+  --sheet: #262629;
+  --raised: #34343a;
+  --raised-lift: #404047;
+  --text: #f1f1f2;
+  --soft: #a9a9b0;
+  --strong: #d8262b;
+  --strong-lift: #e8393e;
+  --on-strong: #fff;
+  --accent: #f0383d;
+  --mark: var(--strong);
+  --block: #2f2f34;
+  --block-lift: #3b3b41;
+  --well: #101011;
+  --off: #5a5a61;
+  --listening: #4a2224;
+  --bar-soft: #a9a9b0;
+  --bar-lift: #45454b;
+  --shade: rgb(8 8 9 / 0.6);
+  --heard: #55c08d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; user-select: none; cursor: default; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
+
+/* Live level: the bar uncovers a scale whose end warns of sound that is too loud. */
+.heard { height: 4px; border-radius: 2px; overflow: hidden; background: linear-gradient(90deg, var(--heard) 82%, var(--lens) 82% 94%, var(--tally) 94%); }
+.heard i { display: block; height: 100%; margin-left: var(--level, 0%); background: var(--block); transition: margin-left 50ms linear; }

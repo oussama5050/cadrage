@@ -1,0 +1,7 @@
+html, body { height: 100%; overflow: hidden; background: transparent; }
+.camera { height: 100%; overflow: hidden; cursor: move; }
+/* WebView2 moves a playing video to its own layer, which ignores rounding and clipping. A mask keeps it here. */
+.camera[data-shape="circle"] { mask-image: radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent); }
+.camera[data-shape="rectangle"] { border-radius: 10px; mask-image: linear-gradient(#000, rgb(0 0 0 / 0.999)); }
+video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.mirrored video { scale: -1 1; }

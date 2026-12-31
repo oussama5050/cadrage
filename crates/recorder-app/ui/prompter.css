@@ -1,0 +1,13 @@
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; background: var(--pine); color: var(--paper); }
+.head { flex: none; display: flex; align-items: center; gap: 4px; height: 42px; padding: 0 6px; background: var(--pine-lift); }
+.gap { flex: 1; align-self: stretch; }
+output { min-width: 128px; text-align: center; font-variant-numeric: tabular-nums; }
+button { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; }
+button:hover { background: var(--pine); }
+button svg { width: 20px; height: 20px; }
+button[aria-pressed="true"] .off, button:not([aria-pressed="true"]) .on { display: none; }
+.letter { font-size: 15px; font-weight: 600; }
+.big { font-size: 23px; }
+.page { flex: 1; min-height: 0; overflow-y: scroll; scrollbar-width: none; outline: none; border-left: 5px solid var(--lens); }
+.page p { margin: 0; padding: 12px 26px 100vh 21px; white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.4; font-weight: 350; }

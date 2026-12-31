@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadrage</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="picker.css" />
+    <script type="module" src="picker.js"></script>
+  </head>
+  <body>
+    <div class="shade" id="shade"></div>
+    <div class="area" id="area" hidden></div>
+    <div class="panel" id="panel">
+      <p id="drag" data-t="drag"></p>
+      <output id="size" hidden></output>
+      <div class="shapes" id="shapes">
+        <button data-ratio="0" data-t="free"></button>
+        <button data-ratio="1.7777778">16:9</button>
+        <button data-ratio="1.3333333">4:3</button>
+        <button data-ratio="0.5625">9:16</button>
+        <button data-ratio="1">1:1</button>
+      </div>
+      <button class="copy" id="copy" data-t="copy" hidden></button>
+      <button class="use" id="use" hidden></button>
+      <button class="cancel" id="cancel" data-t="cancel"></button>
+    </div>
+    <p class="told" id="told" role="status" hidden></p>
+  </body>
+</html>

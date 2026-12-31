@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"What the interface may ask of Tauri; the app's own commands are separate.","local":true,"windows":["main","bar","picker","board","prompter","camera"],"permissions":["core:event:default","core:window:allow-start-dragging","core:window:allow-minimize","core:window:allow-close"]}}
