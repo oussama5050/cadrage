@@ -2974,7 +2974,7 @@ dependencies = [
 
 [[package]]
 name = "recorder-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -2993,7 +2993,7 @@ dependencies = [
 
 [[package]]
 name = "recorder-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -3003,7 +3003,7 @@ dependencies = [
 
 [[package]]
 name = "recorder-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "nnnoiseless",

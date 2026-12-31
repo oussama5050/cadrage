@@ -37,7 +37,7 @@ pub(crate) const CAMERA: &str = "camera";
 pub(crate) const PROMPTER: &str = "prompter";
 
 /// First size of the bar in logical pixels; the page then makes it fit.
-const BAR_SIZE: (f64, f64) = (230.0, 44.0);
+const BAR_SIZE: (f64, f64) = (264.0, 44.0);
 
 /// What the main window needs for a theme; sizes are in logical pixels.
 struct Frame {

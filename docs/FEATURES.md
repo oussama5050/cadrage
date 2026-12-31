@@ -149,7 +149,7 @@ Windows desktop app. Rust core, Tauri UI.
   - The region picker has a Copy button (Ctrl + C) for screenshots, which saves no file.
   - Videos and sound go to `Videos\Cadrage`, screenshots to `Pictures\Cadrage`
     in the user folder, not in OneDrive; both can be changed and reset. The Files page lists both folders.
-  - The floating bar is a pill of about 235 x 44 with the time, size, microphone, pause and stop.
+  - The floating bar is a pill of about 300 x 44 with the time, size, microphone, computer sound, pause and stop.
     The dots open the rest: time left, volumes, drawing and the text. The window always has the
     size of what is visible, and grows upwards when there is no room below. With less than
     10 minutes left on the disk, the time left takes the place of the size.

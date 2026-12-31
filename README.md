@@ -26,8 +26,8 @@ Download one of these files from the [releases page](https://github.com/oussama5
 
 | File | For |
 |---|---|
-| `Cadrage_0.1.0_x64-setup.exe` | Installs for your user, without administrator rights. Adds Cadrage to the Start menu. |
-| `Cadrage_0.1.0_x64-portable.zip` | Needs no installation. Extract it anywhere and open `cadrage.exe`. Its settings stay in its own folder. |
+| `Cadrage_0.1.1_x64-setup.exe` | Installs for your user, without administrator rights. Adds Cadrage to the Start menu. |
+| `Cadrage_0.1.1_x64-portable.zip` | Needs no installation. Extract it anywhere and open `cadrage.exe`. Its settings stay in its own folder. |
 
 The files are not signed, so Windows SmartScreen may warn about an unknown publisher.
 
@@ -49,10 +49,11 @@ computers. The setup downloads it if it is missing. The portable copy does not.
 Computer sound and microphone have their own device, volume and mute. Each can be turned on in the
 middle of a recording, and saved on a separate track for editing.
 
-A small bar shows the time and the size of the file. It pauses, stops and mutes, and it is never
-in the video. Its menu shows the time left on the disk, volumes, drawing tools and a text to read.
+A small bar shows the time and the size of the file. It pauses and stops, mutes the microphone or the
+computer sound, and is never in the video. Its menu shows the time left on the disk, volumes, drawing
+tools and a text to read.
 
-![The floating bar](docs/images/bar.png)
+<img src="docs/images/bar.png" width="301" alt="The floating bar">
 
 Recordings can start or stop at a set time. Shortcuts and mouse clicks can be shown in the video;
 the letters you type never are, so passwords stay private.

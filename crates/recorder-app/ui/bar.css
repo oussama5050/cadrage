@@ -25,11 +25,7 @@ button svg { width: 18px; height: 18px; }
 :focus-visible { outline-width: 2px; outline-offset: -2px; }
 button[aria-pressed="true"] .on, button:not([aria-pressed="true"]) .off { display: none; }
 [data-input][aria-pressed="true"] { color: var(--lens); }
-#stop { width: 28px; height: 28px; margin: 0 2px 0 4px; background: var(--tally); color: #fff; }
-#stop:hover:enabled { background: #ee4a4d; }
-#more { width: 24px; }
-#hide { width: 28px; }
-#hide svg { width: 17px; height: 17px; }
+#stop { color: #ff4a4d; }
 #shoot { flex: 0 0 36px; }
 #more[aria-expanded="true"] { background: var(--pine-lift); }
 
@@ -44,8 +40,11 @@ button[aria-pressed="true"] .on, button:not([aria-pressed="true"]) .off { displa
 .channel:has([aria-pressed="true"]) input { opacity: 0.4; }
 .heard { height: 3px; }
 .heard i { background: var(--moss); }
-.pill .heard { width: 20px; margin-top: -5px; }
-.pill [data-input] { align-content: center; gap: 5px; }
+/* Every button is equally wide and its icon fills the middle 16 of 24 units in height, so all look
+   equally large. The level hangs below without moving the icon. */
+.pill button { position: relative; width: 30px; }
+.pill button svg { width: 20px; height: 20px; }
+.pill .heard { position: absolute; left: 7px; right: 7px; bottom: 1px; height: 2px; }
 [data-input][aria-pressed="true"] .heard { visibility: hidden; }
 .channel.aside { display: none; }
 .extras { display: flex; gap: 6px; padding-top: 2px; }
