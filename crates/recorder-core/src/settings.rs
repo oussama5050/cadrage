@@ -127,6 +127,18 @@ impl Quality {
         // Below 1 Mbit/s text is unreadable; above 240 Mbit/s H.264 levels run out.
         u32::try_from(bits.clamp(1_000_000, 240_000_000)).expect("clamped to the u32 range")
     }
+
+    /// Finest quantizer (0 to 51, lower is finer) that encoders may use.
+    ///
+    /// Encoders otherwise spend the whole bitrate on differences nobody can see, so
+    /// calm pictures would take as much room as moving ones.
+    pub(crate) fn finest_quantizer(self) -> u32 {
+        match self {
+            Self::Compact => 24,
+            Self::Standard => 20,
+            Self::High => 17,
+        }
+    }
 }
 
 /// The part of the computer that draws and compresses the pictures.
@@ -271,6 +283,12 @@ mod tests {
         assert!(rate(Quality::Standard) < rate(Quality::High));
         assert_eq!(Quality::Compact.bitrate(16, 16, 1), 1_000_000);
         assert_eq!(Quality::High.bitrate(7680, 4320, 240), 240_000_000);
+    }
+
+    #[test]
+    fn better_quality_allows_finer_pictures() {
+        assert!(Quality::High.finest_quantizer() < Quality::Standard.finest_quantizer());
+        assert!(Quality::Standard.finest_quantizer() < Quality::Compact.finest_quantizer());
     }
 
     #[test]

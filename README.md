@@ -4,7 +4,7 @@ A screen recorder for Windows. It records the screen, a region, a window, a game
 a camera or only sound, takes screenshots, and edits and compresses the results.
 
 The engine is written in Rust and the interface uses Tauri. The setup is under 4 MB, and recording
-1080p at 60 fps on a graphics card takes about 185 MB of memory for the whole program.
+1080p at 60 fps on a graphics card takes about 195 MB of memory for the whole program.
 
 ![The record page in the Compact look](docs/images/record.png)
 
@@ -26,8 +26,8 @@ Download one of these files from the [releases page](https://github.com/oussama5
 
 | File | For |
 |---|---|
-| `Cadrage_0.1.1_x64-setup.exe` | Installs for your user, without administrator rights. Adds Cadrage to the Start menu. |
-| `Cadrage_0.1.1_x64-portable.zip` | Needs no installation. Extract it anywhere and open `cadrage.exe`. Its settings stay in its own folder. |
+| `Cadrage_0.1.2_x64-setup.exe` | Installs for your user, without administrator rights. Adds Cadrage to the Start menu. |
+| `Cadrage_0.1.2_x64-portable.zip` | Needs no installation. Extract it anywhere and open `cadrage.exe`. Its settings stay in its own folder. |
 
 The files are not signed, so Windows SmartScreen may warn about an unknown publisher.
 
@@ -100,29 +100,32 @@ Measured in December 2026 on one Windows 11 desktop computer. "Graphics card" me
 and "integrated graphics" the graphics inside the processor. Most recordings were short, from a
 few seconds to about a minute. Other computers will give other numbers.
 
+Memory, recording and file size were measured again for version 0.1.2. The other numbers come from
+version 0.1.0, because those parts have not changed since.
+
 ### Memory
 
 Whole program, including the WebView2 processes of the interface. This is memory that only
 Cadrage uses.
 
-| State | Before | Now |
-|---|---|---|
-| Record page | 163 MB | 127 MB |
-| Files page with 30 videos | 299 MB | 153 MB |
-| Recording 1080p at 60 fps | 350 MB | 184 MB |
-| Waiting beside the clock | 247 MB | 161 MB |
+| State | Memory |
+|---|---|
+| Record page | 125 MB |
+| Files page with 30 videos | 173 MB |
+| Recording 1080p at 60 fps | 194 MB |
+| Waiting beside the clock | 153 MB |
 
 The engine alone, without the interface:
 
 | Work | Peak |
 |---|---|
-| Recording 1080p at 60 fps, graphics card | 50 MB |
-| Recording 1080p at 30 fps, integrated graphics | 154 MB |
-| Recording 1080p at 30 fps, no graphics card (simulated) | 372 MB |
-| Compressing 1080p, graphics card | 116 MB |
-| Compressing 1080p, no graphics card (simulated) | 385 MB |
+| Recording 1080p at 60 fps, graphics card | 47 MB |
+| Recording 1080p at 30 fps, integrated graphics | 155 MB |
+| Recording 1080p at 30 fps, no graphics card (simulated) | 375 MB |
+| Compressing 1080p, graphics card | 109 MB |
+| Compressing 1080p, no graphics card (simulated) | 351 MB |
 
-Memory did not grow during a 40 second recording. From these numbers, a computer with 8 GB should
+Memory did not grow during a 30 second recording. From these numbers, a computer with 8 GB should
 have enough memory, also without a graphics card. It was not tried on one.
 
 ### Recording
@@ -130,14 +133,14 @@ have enough memory, also without a graphics card. It was not tried on one.
 | Test | Result |
 |---|---|
 | 1080p at 60 fps | No frame lost |
-| 1080p at 144 fps | No frame lost, 4 of 720 repeated |
+| 1080p at 144 fps | No frame lost, 0 to 15 of 721 repeated in three runs |
 | 4K at 60 fps | No frame lost or repeated |
-| 4K at 120 fps, H.265 | No frame lost; repeated frames could not be counted |
-| 1080p at 120 fps with every processor core busy | No frame lost, 1 repeated |
+| 4K at 120 fps, H.265 | No frame lost, at most 1 of 601 repeated |
+| 1080p at 120 fps with every processor core busy (version 0.1.0) | No frame lost, 1 repeated |
 | 1080p at 60 fps on integrated graphics, H.264 | No frame lost |
-| 1080p at 60 fps on integrated graphics, H.265 | 28 of 301 frames lost |
+| 1080p at 60 fps on integrated graphics, H.265 | None lost in two runs, 28 of 301 in two others |
 | 1080p at 60 fps without a graphics card (simulated) | No frame lost |
-| Sound compared with picture | About 0.02 s apart |
+| Sound compared with picture (version 0.1.0) | About 0.02 s apart |
 | Program killed while recording H.264 | The file still plays |
 
 ### Sound
@@ -154,12 +157,13 @@ have enough memory, also without a graphics card. It was not tried on one.
 | Test | Result |
 |---|---|
 | Compressing two videos, 78 s together | 148 MB to 46 MB in about 7 s |
+| Recording text that stands still and scrolls, 1600x900 at 30 fps, "Standard" | 0.7 Mbit/s; 2.1 Mbit/s in version 0.1.1 |
 | AV1 compared with H.264, both "Smallest" | About 38% smaller at similar quality |
 | Sound after cutting and joining | About 0.003 s apart |
 | Long page | One picture 4926 pixels high in 7 s |
 | Numbers read from a picture | 149 of 150 right |
 
-There are 55 automatic tests. `cargo test` runs them.
+There are 56 automatic tests. `cargo test` runs them.
 
 ## What was not tested
 

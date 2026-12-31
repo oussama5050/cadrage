@@ -104,6 +104,7 @@ impl VideoCodec {
             height: 720,
             frame_rate: 30,
             bitrate: 1_000_000,
+            finest_quantizer: None,
             codec: self,
         };
         let mut writer = MediaWriter::mp4(path, device, video, 0, Container::Plain)?;

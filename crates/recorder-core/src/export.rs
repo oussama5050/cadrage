@@ -415,6 +415,7 @@ fn shape(
         frame_rate,
         bitrate: u32::try_from(bitrate.clamp(MIN_BITRATE, 240_000_000))
             .expect("clamped to the u32 range"),
+        finest_quantizer: None,
         codec,
     }
 }
@@ -599,6 +600,7 @@ mod tests {
         height: 240,
         frame_rate: 30,
         bitrate: 1_000_000,
+        finest_quantizer: None,
         codec: VideoCodec::H264,
     };
 

@@ -4,24 +4,24 @@ use windows::Win32::Graphics::Direct3D11::{
     D3D11_BIND_RENDER_TARGET, D3D11_BIND_SHADER_RESOURCE, ID3D11Device, ID3D11Texture2D,
 };
 use windows::Win32::Media::MediaFoundation::{
-    CODECAPI_AVEncMPVDefaultBPictureCount, CODECAPI_AVEncMPVGOPSize, IMF2DBuffer, IMFAttributes,
-    IMFDXGIBuffer, IMFDXGIDeviceManager, IMFMediaType, IMFSample, IMFSinkWriter,
-    IMFVideoSampleAllocatorEx, MF_E_SAMPLEALLOCATOR_EMPTY, MF_MT_AUDIO_AVG_BYTES_PER_SECOND,
-    MF_MT_AUDIO_BITS_PER_SAMPLE, MF_MT_AUDIO_BLOCK_ALIGNMENT, MF_MT_AUDIO_NUM_CHANNELS,
-    MF_MT_AUDIO_SAMPLES_PER_SECOND, MF_MT_AVG_BITRATE, MF_MT_FRAME_RATE, MF_MT_FRAME_SIZE,
-    MF_MT_INTERLACE_MODE, MF_MT_MAJOR_TYPE, MF_MT_MPEG_SEQUENCE_HEADER, MF_MT_MPEG2_PROFILE,
-    MF_MT_PIXEL_ASPECT_RATIO, MF_MT_SUBTYPE, MF_MT_TRANSFER_FUNCTION, MF_MT_VIDEO_NOMINAL_RANGE,
-    MF_MT_VIDEO_PRIMARIES, MF_MT_YUV_MATRIX, MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS,
-    MF_READWRITE_MMCSS_CLASS, MF_SA_D3D11_BINDFLAGS, MF_SINK_WRITER_D3D_MANAGER,
-    MF_SINK_WRITER_DISABLE_THROTTLING, MF_TRANSCODE_CONTAINERTYPE, MFAudioFormat_AAC,
-    MFAudioFormat_MP3, MFAudioFormat_PCM, MFCreateAttributes, MFCreateDXGIDeviceManager,
-    MFCreateMediaType, MFCreateMemoryBuffer, MFCreateSample, MFCreateSinkWriterFromURL,
-    MFCreateVideoSampleAllocatorEx, MFMediaType_Audio, MFMediaType_Video, MFNominalRange_0_255,
-    MFNominalRange_16_235, MFSampleExtension_CleanPoint, MFTranscodeContainerType_FMPEG4,
-    MFTranscodeContainerType_MP3, MFTranscodeContainerType_MPEG4, MFVideoFormat_ARGB32,
-    MFVideoInterlace_Progressive, MFVideoPrimaries_BT709, MFVideoTransFunc_709,
-    MFVideoTransFunc_sRGB, MFVideoTransferMatrix_BT709, eAVEncH264VProfile_High,
-    eAVEncH265VProfile_Main_420_8,
+    CODECAPI_AVEncMPVDefaultBPictureCount, CODECAPI_AVEncMPVGOPSize, CODECAPI_AVEncVideoMinQP,
+    IMF2DBuffer, IMFAttributes, IMFDXGIBuffer, IMFDXGIDeviceManager, IMFMediaType, IMFSample,
+    IMFSinkWriter, IMFVideoSampleAllocatorEx, MF_E_SAMPLEALLOCATOR_EMPTY,
+    MF_MT_AUDIO_AVG_BYTES_PER_SECOND, MF_MT_AUDIO_BITS_PER_SAMPLE, MF_MT_AUDIO_BLOCK_ALIGNMENT,
+    MF_MT_AUDIO_NUM_CHANNELS, MF_MT_AUDIO_SAMPLES_PER_SECOND, MF_MT_AVG_BITRATE, MF_MT_FRAME_RATE,
+    MF_MT_FRAME_SIZE, MF_MT_INTERLACE_MODE, MF_MT_MAJOR_TYPE, MF_MT_MPEG_SEQUENCE_HEADER,
+    MF_MT_MPEG2_PROFILE, MF_MT_PIXEL_ASPECT_RATIO, MF_MT_SUBTYPE, MF_MT_TRANSFER_FUNCTION,
+    MF_MT_VIDEO_NOMINAL_RANGE, MF_MT_VIDEO_PRIMARIES, MF_MT_YUV_MATRIX,
+    MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS, MF_READWRITE_MMCSS_CLASS, MF_SA_D3D11_BINDFLAGS,
+    MF_SINK_WRITER_D3D_MANAGER, MF_SINK_WRITER_DISABLE_THROTTLING, MF_TRANSCODE_CONTAINERTYPE,
+    MFAudioFormat_AAC, MFAudioFormat_MP3, MFAudioFormat_PCM, MFCreateAttributes,
+    MFCreateDXGIDeviceManager, MFCreateMediaType, MFCreateMemoryBuffer, MFCreateSample,
+    MFCreateSinkWriterFromURL, MFCreateVideoSampleAllocatorEx, MFMediaType_Audio,
+    MFMediaType_Video, MFNominalRange_0_255, MFNominalRange_16_235, MFSampleExtension_CleanPoint,
+    MFTranscodeContainerType_FMPEG4, MFTranscodeContainerType_MP3, MFTranscodeContainerType_MPEG4,
+    MFVideoFormat_ARGB32, MFVideoInterlace_Progressive, MFVideoPrimaries_BT709,
+    MFVideoTransFunc_709, MFVideoTransFunc_sRGB, MFVideoTransferMatrix_BT709,
+    eAVEncH264VProfile_High, eAVEncH265VProfile_Main_420_8,
 };
 use windows::core::{HSTRING, Interface};
 
@@ -51,7 +51,10 @@ pub(crate) struct VideoFormat {
     pub(crate) width: u32,
     pub(crate) height: u32,
     pub(crate) frame_rate: u32,
+    /// Average bits per second for busy pictures.
     pub(crate) bitrate: u32,
+    /// Keeps calm pictures small; see [`Quality::finest_quantizer`](crate::Quality).
+    pub(crate) finest_quantizer: Option<u32>,
     pub(crate) codec: VideoCodec,
 }
 
@@ -186,6 +189,10 @@ impl MediaWriter {
                 &CODECAPI_AVEncMPVGOPSize,
                 video.frame_rate * KEY_FRAME_SECONDS,
             )?;
+            if let Some(quantizer) = video.finest_quantizer {
+                // Some drivers ignore this, and their files only stay larger.
+                encoder_options.SetUINT32(&CODECAPI_AVEncVideoMinQP, quantizer)?;
+            }
             if !hardware {
                 // The software encoder of Windows makes pictures that refer to later ones,
                 // which arrive late in plain MP4 files. Graphics cards do not, and NVIDIA's

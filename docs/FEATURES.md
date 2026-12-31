@@ -44,6 +44,9 @@ Windows desktop app. Rust core, Tauri UI.
 - 30, 60 and 120+ fps; up to native 4K
 - MP4 with H.264 (default), H.265 or AV1 where the hardware supports it
 - MP3 or WAV for audio only
+- Calm pictures take little room: each quality has a finest quantizer (`Quality::finest_quantizer`)
+  besides its bitrate, so encoders stop where nobody sees a difference. Busy pictures still get
+  the whole bitrate. Some drivers ignore the limit; their files stay as large as before.
 
 ### Interface
 - English and French only

@@ -571,6 +571,7 @@ fn open_output(
         frame_rate: settings.frame_rate,
         bitrate: settings.quality.bitrate(width, height, settings.frame_rate) / 100
             * settings.codec.percent_of_h264(),
+        finest_quantizer: Some(settings.quality.finest_quantizer()),
         codec: settings.codec,
     };
     let container = match settings.codec {
